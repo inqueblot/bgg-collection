@@ -3,25 +3,26 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "My BoardGameGeek collection as a static table.",
+  "description": "My BoardGameGeek collection on a shelf.",
   "scripts": {
-    "sync": "node --env-file-if-exists=.env.local scripts/sync.js",
+    "convert": "node scripts/convert.js",
+    "predev": "npm run convert",
+    "prebuild": "npm run convert",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^9.5.0",
-    "@mui/material": "^9.5.0",
-    "@mui/x-data-grid": "^9.16.0",
+    "@fontsource-variable/figtree": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^6.1.2",
     "fast-xml-parser": "^5.12.2",
+    "sharp": "^0.35.6",
     "vite": "^8.3.5"
   }
 }

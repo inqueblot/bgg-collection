@@ -1,0 +1,485 @@
+:root {
+  /* The room: a pale wall and a walnut bookcase. Covers bring the rest. */
+  --wall: #dfe5e3;
+  --ink: #1b1d1f;
+  --muted: #5b6166;
+  --shelf: #8a5636;
+  --shelf-edge: #5d3620;
+  --shelf-back: #43281a;
+  --paper: #fffdf6;
+
+  /* The bookcase: shelf spacing, plank thickness and box size. */
+  --row: 206px;
+  --plank: 16px;
+  --size: 138px;
+  --frame: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) max(5vw, 16px);
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.55 'Figtree Variable', system-ui, sans-serif;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+blockquote {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Title, search and sorting */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 26px;
+}
+
+header > div {
+  flex: 1 1 260px;
+}
+
+h1 {
+  font-size: clamp(30px, 3.4vw, 38px);
+}
+
+header p {
+  margin-top: 4px;
+}
+
+input,
+select {
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+input {
+  flex: 0 1 220px;
+}
+
+select {
+  appearance: none;
+  padding-right: 38px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a5636' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+    right 14px center no-repeat;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Styles the open list too. Browsers without this show their own list. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    align-items: center;
+  }
+
+  select::picker-icon,
+  option::checkmark {
+    display: none;
+  }
+
+  ::picker(select) {
+    min-width: anchor-size(width);
+    margin-top: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 32px #0004;
+  }
+
+  option {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  option:hover,
+  option:focus-visible {
+    outline: 0;
+    background: var(--wall);
+  }
+
+  option:checked {
+    background: var(--shelf);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+.empty {
+  padding: 60px 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+footer {
+  margin-top: 32px;
+  font-size: 14px;
+}
+
+/* The bookcase. One background image, repeated per row, draws every shelf. */
+
+.case {
+  position: relative;
+  border: solid var(--shelf);
+  border-width: var(--frame) var(--frame) 0;
+  box-shadow: 0 18px 30px #0005;
+  background:
+    linear-gradient(
+        #0007,
+        #0000 34px,
+        #0000 calc(100% - var(--plank) - 26px),
+        #0003 calc(100% - var(--plank)),
+        var(--shelf) calc(100% - var(--plank)),
+        var(--shelf) calc(100% - 5px),
+        var(--shelf-edge) calc(100% - 5px)
+      )
+      0 0 / 100% var(--row),
+    var(--shelf-back);
+}
+
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 22px;
+  margin: 0;
+  padding: 0 26px 0 18px;
+  list-style: none;
+}
+
+/* Keeps the last shelf's boxes to the left. */
+.boxes::after {
+  content: '';
+  flex: auto;
+}
+
+.boxes li {
+  display: flex;
+  align-items: flex-end;
+  height: var(--row);
+  padding-bottom: calc(var(--plank) - 5px);
+}
+
+.label {
+  position: absolute;
+  left: 18px;
+  height: 21px;
+  margin-top: -11px;
+  padding: 0 11px;
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 1px 3px #0007;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* A box: its cover, plus a side (::before) and a lid (::after). */
+
+.box {
+  position: relative;
+  display: block;
+  width: calc(var(--size) * var(--w));
+  height: calc(var(--size) * var(--h));
+  padding: 0;
+  border: 0;
+  background: var(--edge-color);
+  box-shadow: 16px 3px 10px -2px #0006;
+  font: inherit;
+}
+
+.box::before,
+.box::after {
+  content: '';
+  position: absolute;
+  background: var(--edge-color);
+}
+
+.box::before {
+  top: 0;
+  left: 100%;
+  width: 9px;
+  height: 100%;
+  transform: skewY(-45deg);
+  transform-origin: 0 0;
+  filter: brightness(0.55);
+}
+
+.box::after {
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 9px;
+  transform: skewX(-45deg);
+  transform-origin: 0 100%;
+  filter: brightness(1.35);
+}
+
+button.box {
+  cursor: pointer;
+  transition: transform 0.18s;
+}
+
+button.box:hover,
+button.box:focus-visible {
+  transform: translateY(-9px);
+}
+
+button.box:focus-visible {
+  outline-color: #fff;
+  outline-offset: 12px;
+}
+
+.front,
+.front img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.front img {
+  object-fit: cover;
+}
+
+.no-cover {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 10px;
+  overflow: hidden;
+  background: var(--spine);
+  color: var(--spine-text);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.spine {
+  display: none;
+}
+
+/* Details of one game */
+
+dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 30px 80px #0009;
+}
+
+dialog::backdrop {
+  background: #000a;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+}
+
+.alcove {
+  --size: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 34px 26px 0 18px;
+  border-bottom: var(--plank) solid var(--shelf);
+  background: var(--shelf-back);
+}
+
+.info {
+  padding: 26px;
+}
+
+.info h2 {
+  padding-right: 44px;
+  font-size: 26px;
+}
+
+.info dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.info dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.info dd {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.info blockquote {
+  margin-bottom: 22px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.info a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: #eceeef;
+  color: inherit;
+  font: 24px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Phones: boxes stand on end, showing only a titled spine. */
+
+@media (max-width: 640px) {
+  :root {
+    --row: 226px;
+    --plank: 14px;
+    --frame: 9px;
+  }
+
+  input {
+    flex: 1 1 100%;
+  }
+
+  select {
+    flex: 1 1 130px;
+  }
+
+  .label,
+  .boxes .front,
+  .boxes .box::before,
+  .boxes .box::after {
+    display: none;
+  }
+
+  .boxes {
+    column-gap: 3px;
+    justify-content: flex-start;
+    padding: 0 5px;
+  }
+
+  .boxes::after {
+    flex: 99;
+  }
+
+  .boxes li {
+    flex: 1 0 auto;
+  }
+
+  .boxes .box {
+    width: 100%;
+    min-width: 44px;
+    height: 184px;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, #fff3, #fff0 5px, #0000 calc(100% - 6px), #0004)
+      var(--spine);
+    box-shadow: none;
+    color: var(--spine-text);
+  }
+
+  .boxes .wide-spine {
+    min-width: 56px;
+  }
+
+  /* Slightly uneven heights, like a real shelf. */
+  .boxes li:nth-child(3n) .box {
+    height: 196px;
+  }
+
+  .boxes li:nth-child(4n + 1) .box {
+    height: 174px;
+  }
+
+  .boxes .box:focus-visible {
+    outline-color: var(--spine-text);
+    outline-offset: -4px;
+  }
+
+  .spine {
+    position: absolute;
+    inset: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    writing-mode: vertical-rl;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
