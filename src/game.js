@@ -94,7 +94,7 @@ export function getCoverHue(name) {
 
 /**
  * Add the derived fields the UI relies on to a raw collection item.
- * Used by both the XML parser and the demo collection.
+ * Used for both collection.json and the demo collection.
  */
 export function enrichItem(raw) {
   const type = raw.type === 'boardgameexpansion' ? 'boardgameexpansion' : 'boardgame';
@@ -103,11 +103,13 @@ export function enrichItem(raw) {
   const statusLabels = STATUS_META.filter(({ key }) => status[key]);
   const name = String(raw.name ?? '').trim() || 'Untitled game';
   const year = Number(raw.year) || null;
+  const gameId = String(raw.gameId ?? raw.id);
   const comment = String(raw.comment ?? '').trim();
 
   return {
     ...raw,
     id: String(raw.id),
+    gameId,
     name,
     year,
     type,
@@ -119,7 +121,7 @@ export function enrichItem(raw) {
     statusLabels,
     playersLabel: formatPlayers(raw.minPlayers, raw.maxPlayers),
     playtimeLabel: formatPlaytime(raw.minPlaytime, raw.maxPlaytime, raw.playtime),
-    bggUrl: `https://boardgamegeek.com/${isExpansion ? 'boardgameexpansion' : 'boardgame'}/${raw.id}`,
+    bggUrl: `https://boardgamegeek.com/${isExpansion ? 'boardgameexpansion' : 'boardgame'}/${gameId}`,
     searchText: normalizeSearch(
       [
         name,

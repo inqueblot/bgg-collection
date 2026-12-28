@@ -15,7 +15,6 @@ import {
 } from '@mui/material';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
-import RefreshRounded from '@mui/icons-material/RefreshRounded';
 import DownloadRounded from '@mui/icons-material/DownloadRounded';
 import FilterAltOffRounded from '@mui/icons-material/FilterAltOffRounded';
 import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
@@ -163,9 +162,7 @@ function RatingCell({ value }) {
 
 export default function CollectionPanel({
   items,
-  loading,
   username,
-  onRefresh,
   onOpenDetails,
   onExported,
 }) {
@@ -567,18 +564,6 @@ export default function CollectionPanel({
           </Button>
         )}
 
-        <Tooltip title="Refresh collection">
-          <span>
-            <IconButton
-              onClick={onRefresh}
-              disabled={loading}
-              aria-label="Refresh collection"
-            >
-              <RefreshRounded />
-            </IconButton>
-          </span>
-        </Tooltip>
-
         <Tooltip title="Export as CSV (all columns, current filters)">
           <span>
             <IconButton
@@ -596,7 +581,6 @@ export default function CollectionPanel({
         apiRef={apiRef}
         rows={rows}
         columns={columns}
-        loading={loading}
         rowHeight={66}
         columnHeaderHeight={46}
         pagination
@@ -619,6 +603,11 @@ export default function CollectionPanel({
         sx={{
           height: 'clamp(440px, 64vh, 720px)',
           '& .MuiDataGrid-columnSeparator': { opacity: 0 },
+          '& .MuiDataGrid-cell': {
+            display: 'flex',
+            alignItems: 'center',
+            lineHeight: 'normal',
+          },
           '& .MuiDataGrid-cell:focus': { outline: 'none' },
         }}
       />

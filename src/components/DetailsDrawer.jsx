@@ -183,7 +183,7 @@ export default function DetailsDrawer({ item, onClose }) {
               <>
                 <Divider sx={{ my: 2.5 }} />
                 <Typography variant="overline" color="text.secondary">
-                  Your comment
+                  My comment
                 </Typography>
                 <Paper
                   variant="outlined"
@@ -224,7 +224,7 @@ export default function DetailsDrawer({ item, onClose }) {
               color="text.secondary"
               sx={{ display: 'block', textAlign: 'center', mt: 1.5 }}
             >
-              BGG item #{game.id}
+              BGG item #{game.gameId}
             </Typography>
           </Box>
         </>
