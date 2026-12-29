@@ -5,7 +5,6 @@ dist/
 
 # Generated from collection.xml by scripts/convert.js
 /src/games.json
-/public/covers/
 
 # Playwright output
 /test-results/

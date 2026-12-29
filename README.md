@@ -13,7 +13,7 @@ npm run dev
 
 1. Log in to BGG in your browser and open `https://boardgamegeek.com/xmlapi2/collection?username=YOU&stats=1` with your username. If BGG says the request was accepted, wait a few seconds and refresh.
 2. Save the page in this folder as `collection.xml`.
-3. Run `npm run build` and upload `dist/` to any static host.
+3. Run `npm run build` to fetch covers for new games, then commit `collection.xml` and `public/covers/` and push. GitHub Actions publishes the site to GitHub Pages.
 
 `collection.xml` is the source of truth. `npm run dev` and `npm run build` first run `scripts/convert.js`, which picks out the owned games and downloads any new covers into `public/covers/`. Delete that folder to fetch every cover again.
 

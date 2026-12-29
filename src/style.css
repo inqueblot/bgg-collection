@@ -1,11 +1,12 @@
 :root {
-  /* The room: a pale wall and a walnut bookcase. Covers bring the rest. */
-  --wall: #dfe5e3;
+  /* The room: a blue wall and a birch bookcase. Covers bring the rest. */
+  --wall: #1f5673;
+  --on-wall: #fff;
   --ink: #1b1d1f;
   --muted: #5b6166;
-  --shelf: #8a5636;
-  --shelf-edge: #5d3620;
-  --shelf-back: #43281a;
+  --shelf: #ecc994;
+  --shelf-edge: #c4935a;
+  --shelf-back: #a97a47;
   --paper: #fffdf6;
 
   /* The bookcase: shelf spacing, plank thickness and box size. */
@@ -25,7 +26,7 @@ body {
   margin: 0 auto;
   padding: clamp(24px, 4vw, 48px) max(5vw, 16px);
   background: var(--wall);
-  color: var(--ink);
+  color: var(--on-wall);
   font: 16px/1.55 'Figtree Variable', system-ui, sans-serif;
 }
 
@@ -50,8 +51,12 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--on-wall);
   outline-offset: 3px;
+}
+
+dialog :focus-visible {
+  outline-color: var(--ink);
 }
 
 /* Title, search and sorting */
@@ -83,7 +88,7 @@ select {
   border: 0;
   border-radius: 6px;
   background: #fff;
-  color: inherit;
+  color: var(--ink);
   font: inherit;
 }
 
@@ -93,9 +98,10 @@ input {
 
 select {
   appearance: none;
+  min-width: 160px;
   padding-right: 38px;
   background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a5636' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f5673' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E")
     right 14px center no-repeat;
   font-weight: 600;
   cursor: pointer;
@@ -138,12 +144,12 @@ select {
   option:hover,
   option:focus-visible {
     outline: 0;
-    background: var(--wall);
+    background: #e6edf1;
   }
 
   option:checked {
-    background: var(--shelf);
-    color: #fff;
+    background: var(--wall);
+    color: var(--on-wall);
     font-weight: 700;
   }
 }
@@ -211,6 +217,7 @@ footer {
   padding: 0 11px;
   border-radius: 2px;
   background: var(--paper);
+  color: var(--ink);
   box-shadow: 0 1px 3px #0007;
   font-size: 14px;
   font-weight: 700;
@@ -407,6 +414,7 @@ dialog::backdrop {
 
   select {
     flex: 1 1 130px;
+    min-width: 0;
   }
 
   .label,
