@@ -16,13 +16,15 @@ const SPINE_FONTS = ['plain', 'roman', 'geometric', 'slab', 'tall', 'script', 'r
 const spineFont = ({ gameId, name }) =>
   name.length > 40 ? 'tall' : SPINE_FONTS[Number(gameId) % SPINE_FONTS.length];
 
-// BGG doesn't export box depth, so longer games get thicker spines, up to three
-// hours. A small nudge per game keeps equal times from looking identical.
-// Titles that wrap onto two or three lines need a minimum width.
+// BGG doesn't export box depth, so longer games (up to three hours) and longer
+// titles get thicker spines. A small nudge per game keeps similar ones apart.
 function spineWidth({ gameId, minutes, name }) {
-  const depth = 26 + (Number(gameId) % 5) * 2 + Math.min(minutes ?? 45, 180) / 4;
+  const time = Math.min(minutes ?? 45, 180) / 6;
+  const title = Math.min(name.length, 40) / 2;
+  const nudge = (Number(gameId) % 5) * 2;
+  // Titles that wrap onto two or three lines need at least this much.
   const room = name.length > 21 ? 56 : name.length > 14 ? 42 : 0;
-  return Math.round(Math.max(depth, room));
+  return Math.round(Math.max(22 + time + title + nudge, room));
 }
 
 export function Cover({ game }) {
