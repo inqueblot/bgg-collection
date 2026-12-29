@@ -16,6 +16,15 @@ const SPINE_FONTS = ['plain', 'roman', 'geometric', 'slab', 'tall', 'script', 'r
 const spineFont = ({ gameId, name }) =>
   name.length > 40 ? 'tall' : SPINE_FONTS[Number(gameId) % SPINE_FONTS.length];
 
+// BGG doesn't export box depth, so longer games get thicker spines, up to three
+// hours. A small nudge per game keeps equal times from looking identical.
+// Titles that wrap onto two or three lines need a minimum width.
+function spineWidth({ gameId, minutes, name }) {
+  const depth = 26 + (Number(gameId) % 5) * 2 + Math.min(minutes ?? 45, 180) / 4;
+  const room = name.length > 21 ? 56 : name.length > 14 ? 42 : 0;
+  return Math.round(Math.max(depth, room));
+}
+
 export function Cover({ game }) {
   return game.cover ? (
     <img src={game.cover} alt="" loading="lazy" />
@@ -53,10 +62,10 @@ export default function Shelves({ games, labelFor, onOpen }) {
     <div className="case">
       <ul className="boxes" ref={listRef}>
         {games.map((game) => (
-          <li key={game.id}>
+          <li key={game.id} style={{ '--spine-width': spineWidth(game) }}>
             <button
               type="button"
-              className={game.name.length > 21 ? 'box wide-spine' : 'box'}
+              className="box"
               style={boxStyle(game)}
               title={game.name}
               aria-label={game.name}

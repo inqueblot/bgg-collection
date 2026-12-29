@@ -431,26 +431,23 @@ dialog::backdrop {
   }
 
   .boxes::after {
-    flex: 99;
+    flex: 9999;
   }
 
+  /* Spare room is shared by width, so slim boxes stay slim. */
   .boxes li {
-    flex: 1 0 auto;
+    flex: var(--spine-width) 0 auto;
   }
 
   .boxes .box {
     width: 100%;
-    min-width: 44px;
+    min-width: calc(var(--spine-width) * 1px);
     height: 184px;
     border-radius: 2px 2px 0 0;
     background: linear-gradient(90deg, #fff3, #fff0 5px, #0000 calc(100% - 6px), #0004)
       var(--spine);
     box-shadow: none;
     color: var(--spine-text);
-  }
-
-  .boxes .wide-spine {
-    min-width: 56px;
   }
 
   /* Slightly uneven heights, like a real shelf. */
