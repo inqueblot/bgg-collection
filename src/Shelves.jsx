@@ -10,6 +10,12 @@ export function boxStyle({ box }) {
   };
 }
 
+// Styled in style.css. Picked by game, so a title keeps its font in every sort.
+const SPINE_FONTS = ['plain', 'roman', 'geometric', 'slab', 'tall', 'script', 'retro'];
+// Very long titles only fit in the narrow font.
+const spineFont = ({ gameId, name }) =>
+  name.length > 40 ? 'tall' : SPINE_FONTS[Number(gameId) % SPINE_FONTS.length];
+
 export function Cover({ game }) {
   return game.cover ? (
     <img src={game.cover} alt="" loading="lazy" />
@@ -59,7 +65,7 @@ export default function Shelves({ games, labelFor, onOpen }) {
               <span className="front">
                 <Cover game={game} />
               </span>
-              <span className="spine">{game.name}</span>
+              <span className={`spine ${spineFont(game)}`}>{game.name}</span>
             </button>
           </li>
         ))}

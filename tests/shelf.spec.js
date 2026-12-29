@@ -68,6 +68,7 @@ test.describe('phone spines', () => {
     await page.goto('/');
     await expect(page.locator('.boxes .front').first()).toBeHidden();
     await expect(page.locator('.label').first()).toBeHidden();
+    await page.evaluate(() => document.fonts.ready); // Fonts change how titles wrap.
 
     const clipped = await page.locator('.spine').evaluateAll((spines) =>
       spines

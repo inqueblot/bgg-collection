@@ -14,7 +14,13 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/cinzel": "^6.0.0",
     "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/jost": "^6.0.0",
+    "@fontsource/alfa-slab-one": "^6.0.1",
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@fontsource/lobster": "^6.0.1",
+    "@fontsource/righteous": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
